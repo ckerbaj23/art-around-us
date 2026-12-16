@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Around Us · Bryant</title>
+<style>
+:root{--ink:#1f2421;--muted:#5f665f;--line:#e6e8e4;--accent:#c2410c;--dark:#2f3a33;--mapbg:#e3ede5;--mapblk:#c9ddcd;--teal:#0f766e;--purple:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10}
+header .wrap{display:flex;align-items:center;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:20px}
+.logo i{width:32px;height:32px;border-radius:7px;background:var(--accent);display:grid;place-items:center}
+.logo small{font-weight:400;color:var(--muted);font-size:15px}
+nav{margin-left:auto;display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.dark{background:var(--ink);border-radius:8px}
+.pill{border:1px solid #d4d7d2;background:#fff;border-radius:999px;padding:7px 16px;font:inherit;cursor:pointer}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+h1{font-size:56px;letter-spacing:-.02em;margin:48px 0 8px;line-height:1.1}
+.lede{color:var(--muted);font-size:19px;max-width:740px;margin:0 0 28px}
+.search{display:flex;gap:12px;max-width:860px}
+.search input{flex:1;border:1px solid #cfd3cd;border-radius:8px;padding:14px 18px;font:inherit}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 28px}
+.grid2{display:grid;grid-template-columns:1fr 440px;gap:28px}
+.map{position:relative;border-radius:16px;overflow:hidden;background:var(--mapbg);aspect-ratio:4/3}
+.map svg{width:100%;height:100%;display:block}
+.pin{cursor:pointer}
+.pin:focus{outline:none}
+.pin:focus circle,.pin:hover circle{stroke:#1f2421}
+.legend{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:8px;padding:6px 12px;font-size:14px;display:flex;gap:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.card{border:1px solid var(--line);border-radius:14px;background:#fff}
+.near{display:flex;gap:14px;padding:14px;margin-bottom:14px;text-decoration:none}
+.thumb{width:86px;height:86px;border-radius:10px;flex:none;display:grid;place-items:center;color:var(--muted);font-size:13px;overflow:hidden}
+.near b{display:block}
+.near span{color:var(--muted);font-size:15px;display:block}
+h2{font-size:26px;margin:44px 0 16px;letter-spacing:-.01em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cards a{text-decoration:none;overflow:hidden}
+.cards .ph{height:160px;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.cards div.t{padding:12px 16px}
+.cards span{color:var(--muted);font-size:15px}
+.walkcta{background:var(--dark);color:#fff;border-radius:16px;padding:32px 36px;margin:40px 0}
+.walkcta h3{font-size:28px;margin:0 0 6px}
+.walkcta p{opacity:.85;margin:0 0 20px}
+.walkcta .pill{background:transparent;color:#fff;border-color:#6b766e}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:22px 0;margin-top:20px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.piece{display:grid;grid-template-columns:1fr 400px;gap:32px;margin-top:32px}
+.hero{border-radius:16px;overflow:hidden;background:#f4d8c9;aspect-ratio:16/10}
+.hero svg{width:100%;height:100%;display:block}
+.tag{display:inline-block;background:var(--accent);color:#fff;font-weight:600;font-size:14px;border-radius:6px;padding:2px 10px;margin-top:24px}
+.piece h1{font-size:46px;margin:8px 0 2px}
+.by{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.box{padding:24px 28px;margin-top:22px}
+.box h3{margin:0 0 8px;font-size:21px}
+.box p{margin:0 0 10px}
+.facts{margin:0;padding-left:20px}
+.facts li{margin-bottom:6px}
+textarea{width:100%;border:1px solid #cfd3cd;border-radius:10px;padding:14px;font:inherit;min-height:90px;resize:vertical}
+.comment{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;flex:none}
+.side .card{margin-bottom:20px;overflow:hidden}
+.side .in{padding:18px 20px}
+.kv{display:flex;justify-content:space-between;color:var(--muted);padding:3px 0}
+.kv b{color:var(--teal)}
+.artist{background:var(--dark);color:#fff;border-radius:14px;padding:20px}
+.muted{color:var(--muted)}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:16px}
+.walk{max-width:760px}
+.stop{display:flex;gap:16px;padding:16px;margin-bottom:12px;align-items:center}
+.num{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.stop.done .num{background:var(--teal)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 24px}
+.bar i{display:block;height:100%;background:var(--teal)}
+form.post{max-width:620px}
+form.post label{display:block;font-weight:600;margin:16px 0 6px}
+form.post input,form.post select{width:100%;border:1px solid #cfd3cd;border-radius:8px;padding:12px;font:inherit}
+.hidden{display:none}
+@media (max-width:900px){.grid2,.piece{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}h1{font-size:38px}nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#/"><i><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M9 1a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7Z" fill="none" stroke="#fff" stroke-width="2.4"/></svg></i>Art Around Us <small>· Bryant</small></a>
+  <nav><a href="#/">Explore</a><a href="#/">Campus map</a><a href="#/walk">Art walk</a><a class="btn" href="#/post">+ Post art</a></nav>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<footer><div class="wrap"><span>Every post is checked by a student moderator. Artists are always credited.</span><span>GEN390 Group 3 demo · Cam Dupee, Miranda Marrero, Daniela Santoni, Charles Kerbaj</span></div></footer>
+
+<template id="archway-art">
+<svg viewBox="0 0 800 500" role="img" aria-label="Illustration of the Bryant Archway, a black wrought iron arch over a brick path">
+  <rect width="800" height="500" fill="#dfe9f1"/>
+  <rect y="330" width="800" height="170" fill="#b9cfae"/>
+  <path d="M250 500 L360 330 H440 L550 500Z" fill="#b5653f"/>
+  <g stroke="#a4532f" stroke-width="2" opacity=".6"><path d="M275 470H525M298 435H502M320 400H480M340 368H460"/></g>
+  <g fill="none" stroke="#1f2421" stroke-linecap="round">
+    <path d="M300 340V170 M500 340V170" stroke-width="12"/>
+    <path d="M300 175 Q400 60 500 175" stroke-width="12"/>
+    <path d="M318 175 Q400 88 482 175" stroke-width="5"/>
+    <path d="M300 205H500" stroke-width="6"/>
+    <g stroke-width="3"><path d="M333 205V340M366 205V340M400 205V340M434 205V340M467 205V340"/></g>
+    <g stroke-width="3"><circle cx="350" cy="150" r="9"/><circle cx="400" cy="128" r="10"/><circle cx="450" cy="150" r="9"/></g>
+  </g>
+  <rect x="286" y="335" width="28" height="12" fill="#1f2421"/><rect x="486" y="335" width="28" height="12" fill="#1f2421"/>
+  <text x="400" y="480" text-anchor="middle" font-family="system-ui" font-size="15" fill="#fff">Illustration: replace with a photo from our campus art walk</text>
+</svg>
+</template>
+
+<script>
+const PIECES = [
+  {id:"archway", title:"The Bryant Archway", type:"Landmark", cat:"sculpture", color:"#0f766e", bg:"#f4d8c9", x:52, y:46,
+   place:"Walkway between the administration building and the Bryant Center", by:"Gift of the Class of 1968", year:"1968",
+   comments:3, stop:1, access:true, real:true},
+  {id:"mural", title:"Campus mural", type:"Mural", cat:"mural", color:"#c2410c", bg:"#f4d8c9", x:30, y:28, place:"Student Center", by:"[Artist name]", year:"[Year]", comments:12, stop:2, access:true},
+  {id:"courtyard", title:"Courtyard sculpture", type:"Sculpture", cat:"sculpture", color:"#0f766e", bg:"#cfe6df", x:74, y:30, place:"Courtyard", by:"[Artist name]", year:"[Year]", comments:4, stop:3, access:true},
+  {id:"studentshow", title:"Student art show", type:"Student work", cat:"student", color:"#7c3aed", bg:"#e4dcf6", x:24, y:66, place:"Library", by:"Bryant students", year:"2026", comments:7, stop:4, access:true},
+  {id:"utility", title:"Painted utility box", type:"Mural", cat:"mural", color:"#c2410c", bg:"#f4d8c9", x:80, y:72, place:"Parking lot path", by:"[Artist name]", year:"[Year]", comments:2, stop:5, access:false},
+  {id:"plaque", title:"Class gift plaque", type:"Student work", cat:"student", color:"#7c3aed", bg:"#f3e2a9", x:58, y:80, place:"Near the pond", by:"A graduating class", year:"[Year]", comments:1, stop:6, access:true}
+];
+const app = document.getElementById("app");
+let filter = "all", query = "";
+const walkDone = new Set(JSON.parse(localStorage.getItem("aau-walk") || "[]"));
+const userComments = JSON.parse(localStorage.getItem("aau-comments") || "[]");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const thumb = (p, cls) => p.id === "archway"
+  ? `<div class="${cls}" style="background:#dfe9f1">${document.getElementById("archway-art").innerHTML}</div>`
+  : `<div class="${cls}" style="background:${p.bg}">${cls === "thumb" ? "Photo" : "[Photo from our art walk]"}</div>`;
+
+function visible() {
+  const q = query.toLowerCase();
+  return PIECES.filter(p =>
+    (filter === "all" || (filter === "access" ? p.access : p.cat === filter)) &&
+    (!q || [p.title, p.place, p.by, p.type].join(" ").toLowerCase().includes(q)));
+}
+
+function mapSvg(list) {
+  return `<svg viewBox="0 0 100 75" role="img" aria-label="Demo campus map">
+    <rect width="100" height="75" fill="#e3ede5"/>
+    <path d="M0 40H100M45 0V75" stroke="#fff" stroke-width="2.2"/>
+    <rect x="52" y="49" width="18" height="10" rx="2" fill="#c9ddcd"/><text x="61" y="55.5" font-size="2.4" text-anchor="middle" fill="#5f665f">Bryant Center</text>
+    <rect x="52" y="20" width="26" height="14" rx="2" fill="#c9ddcd"/><text x="65" y="28" font-size="2.4" text-anchor="middle" fill="#5f665f">Administration</text>
+    <rect x="15" y="14" width="22" height="12" rx="2" fill="#c9ddcd"/><text x="26" y="21" font-size="2.4" text-anchor="middle" fill="#5f665f">Student Center</text>
+    <rect x="12" y="55" width="20" height="10" rx="2" fill="#c9ddcd"/><text x="22" y="61" font-size="2.4" text-anchor="middle" fill="#5f665f">Library</text>
+    <ellipse cx="72" cy="68" rx="12" ry="5" fill="#bfd7ea"/>
+    ${list.map(p => `<a class="pin" href="#/piece/${p.id}" aria-label="${esc(p.title)}">
+      <circle cx="${p.x}" cy="${p.y}" r="${p.id === "archway" ? 2.2 : 1.6}" fill="${p.color}" stroke="#fff" stroke-width=".6"/>
+      ${p.id === "archway" ? `<rect x="${p.x - 11}" y="${p.y - 8}" width="22" height="4.4" rx="1" fill="#fff"/><text x="${p.x}" y="${p.y - 4.9}" font-size="2.4" font-weight="700" text-anchor="middle">Bryant Archway</text>` : ""}
+    </a>`).join("")}
+  </svg>`;
+}
+
+function home() {
+  const list = visible();
+  const chip = (k, label) => `<button class="pill ${filter === k ? "on" : ""}" data-f="${k}">${label}</button>`;
+  app.innerHTML = `
+    <h1>Find the art on campus.</h1>
+    <p class="lede">Search murals, sculptures and student work around Bryant, share what you discover, and talk about what it means to you.</p>
+    <form class="search" id="sf"><input id="q" type="search" placeholder="Search art, artists, or a building..." value="${esc(query)}" aria-label="Search"><button class="btn dark">Search</button></form>
+    <div class="chips">${chip("all","All")}${chip("mural","Murals")}${chip("sculpture","Sculptures & landmarks")}${chip("student","Student work")}${chip("access","Wheelchair accessible")}</div>
+    <div class="grid2">
+      <div class="map">${mapSvg(list)}
+        <div class="legend"><span><i class="dot" style="background:#c2410c"></i>Murals</span><span><i class="dot" style="background:#0f766e"></i>Sculptures</span><span><i class="dot" style="background:#7c3aed"></i>Student work</span></div></div>
+      <div><h3 style="margin:0 0 14px;font-size:22px">On campus</h3>
+        ${list.slice(0, 4).map(p => `<a class="card near" href="#/piece/${p.id}">${thumb(p, "thumb")}<div><b>${esc(p.title)}</b><span>${esc(p.place)}</span><span>${p.comments + userComments.filter(c => c.piece === p.id).length} comments</span></div></a>`).join("") || `<p class="muted">No art matches that search yet. <a href="#/post">Post it?</a></p>`}
+      </div>
+    </div>
+    <h2>Recently shared by Bulldogs</h2>
+    <div class="cards">${PIECES.slice(1, 5).map((p, i) => `<a class="card" href="#/piece/${p.id}">${thumb(p, "ph")}<div class="t"><b>${esc(p.title)}</b><br><span>Posted by ${["a student","a student","faculty","an alum"][i]} · ${[2,3,5,7][i]} days ago</span></div></a>`).join("")}</div>
+    <div class="walkcta"><h3>Take the Bryant Art Walk</h3><p>A self-guided route past every piece on campus. Great for tours and school groups.</p>
+      <a class="pill" href="#/walk" style="text-decoration:none">Start the walk</a> <span class="pill">30 minutes</span> <span class="pill">${PIECES.length} stops</span> <span class="pill">Wheelchair friendly</span></div>`;
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; home(); });
+  document.getElementById("sf").onsubmit = e => { e.preventDefault(); query = document.getElementById("q").value; home(); };
+}
+
+function piece(id) {
+  const p = PIECES.find(x => x.id === id);
+  if (!p) return home();
+  const mine = userComments.filter(c => c.piece === id);
+  const story = p.real ? `
+      <p>The Archway is the most famous landmark on Bryant's campus. It was dedicated as the <b>senior class gift of the Class of 1968</b>, when Bryant was still in Providence. The wrought iron arch was built into the main entrance of South Hall, at 1 Young Orchard Avenue.</p>
+      <p>When Bryant moved to Smithfield in <b>1971</b>, the arch came along and was set into the walkway between the administration building and the Bryant Center. The Class of 1987 later gave the brick path that curves around it.</p>
+      <p>In 2008 it was taken apart, sandblasted and repainted, paid for by more than $30,000 raised by the Bryant community.</p>
+      <h3 style="margin-top:18px">The tradition</h3>
+      <p>Every year the graduating class marches through the Archway on the way to Commencement. Walking through it before then is bad luck: legend says you won't graduate. That's why the brick path goes <i>around</i> it.</p>`
+    : `<p class="muted">[A few sentences from the artist or the Bryant community: why this piece was made, what it shows, and what it means to campus.]</p>`;
+  const seed = p.real ? [
+      ["Senior", "#cfe6df", "2 days ago", "Four years of walking around it. Can't wait to finally walk through it in May."],
+      ["First-year", "#e4dcf6", "4 days ago", "My tour guide told us not to walk through it before graduation. Now I take the long way every day."],
+      ["Visiting teacher", "#f3e2a9", "1 week ago", "Brought our 5th grade class on the art walk. They loved the superstition story."]
+    ] : [["Student", "#cfe6df", "2 days ago", "[Sample comment: a memory or reaction someone shares about the piece.]"]];
+  app.innerHTML = `
+    <p style="margin:20px 0 0"><a href="#/">← Back to map</a></p>
+    <div class="piece" style="margin-top:16px">
+      <div>
+        ${p.real ? `<div class="hero">${document.getElementById("archway-art").innerHTML}</div>` : thumb(p, "hero")}
+        <span class="tag">${esc(p.type)}</span>
+        <div class="row"><div><h1>${esc(p.title)}</h1><div class="by">${esc(p.by)} · ${esc(p.year)} · Smithfield campus</div></div>
+          <div><button class="pill" id="save">☆ Save</button> <button class="pill" id="share">Share</button></div></div>
+        <div class="card box"><h3>The story behind it</h3>${story}</div>
+        <div class="card box"><h3>What does this piece mean to you?</h3><p class="muted">Comments are reviewed by a student moderator to keep things respectful.</p>
+          <form id="cf"><textarea id="ct" required maxlength="500" placeholder="Share a memory, a thought, or a question..." aria-label="Your comment"></textarea>
+          <div style="text-align:right;margin:12px 0"><button class="btn">Post comment</button></div></form>
+          ${mine.map(c => `<div class="comment"><div class="av" style="background:#fde2cf"></div><div><b>You</b> <span class="muted">· waiting for moderator</span><br>${esc(c.text)}</div></div>`).join("")}
+          ${seed.map(([who, col, when, t]) => `<div class="comment"><div class="av" style="background:${col}"></div><div><b>${who}</b> <span class="muted">· ${when}</span><br>${t}</div></div>`).join("")}
+        </div>
+      </div>
+      <aside class="side">
+        <div class="card"><div style="height:170px">${mapSvg([p])}</div><div class="in"><b>Where to find it</b><div class="muted">${esc(p.place)}</div><a href="#/walk">See it on the Art Walk</a></div></div>
+        <div class="card"><div class="in"><b>Visiting info</b>
+          <div class="kv">Easy to see from the path<b>Yes</b></div>
+          <div class="kv">Wheelchair accessible<b>${p.access ? "Yes" : "No"}</b></div>
+          <div class="kv">Stop on the Art Walk<b>#${p.stop}</b></div>
+          <div class="kv">Story available in<span style="color:var(--ink);font-weight:600">English · Español</span></div></div></div>
+        <div class="artist"><b>${p.real ? "Who made it possible" : "About the artist"}</b><p style="opacity:.85;margin:6px 0">${p.real ? "Class of 1968 (gift), Class of 1987 (brick path), DeAngelis Iron Work (2008 restoration)." : "[Short artist bio and other works on campus.]"}</p></div>
+        ${p.real ? `<p class="note">Sources: Bryant Digital Commons (“South Hall with Archway”), 2008 Commencement program, bryant.edu Mission and History.</p>` : `<p class="note">Sample piece. Real photo and story get added after our campus art walk.</p>`}
+      </aside>
+    </div>`;
+  document.getElementById("cf").onsubmit = e => {
+    e.preventDefault();
+    userComments.unshift({piece: id, text: document.getElementById("ct").value.trim()});
+    localStorage.setItem("aau-comments", JSON.stringify(userComments));
+    piece(id);
+  };
+  document.getElementById("save").onclick = e => e.target.textContent = "★ Saved";
+  document.getElementById("share").onclick = e => { navigator.clipboard?.writeText(location.href); e.target.textContent = "Link copied"; };
+}
+
+function walk() {
+  const stops = [...PIECES].sort((a, b) => a.stop - b.stop);
+  const pct = Math.round(walkDone.size / stops.length * 100);
+  app.innerHTML = `<div class="walk"><h1>Bryant Art Walk</h1>
+    <p class="lede">A self-guided route past every piece. About 30 minutes, wheelchair friendly. Tap a stop when you reach it.</p>
+    <div class="muted">${walkDone.size} of ${stops.length} stops · about ${(stops.length - walkDone.size) * 5} min left</div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    ${stops.map(p => `<div class="card stop ${walkDone.has(p.id) ? "done" : ""}"><div class="num">${walkDone.has(p.id) ? "✓" : p.stop}</div>
+      <div style="flex:1"><b><a href="#/piece/${p.id}">${esc(p.title)}</a></b><div class="muted">${esc(p.place)}</div></div>
+      <button class="pill" data-s="${p.id}">${walkDone.has(p.id) ? "Undo" : "I'm here"}</button></div>`).join("")}
+    ${walkDone.size === stops.length ? `<p class="note">You finished the walk! Post one new piece you found on the way.</p>` : ""}</div>`;
+  app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+    walkDone.has(b.dataset.s) ? walkDone.delete(b.dataset.s) : walkDone.add(b.dataset.s);
+    localStorage.setItem("aau-walk", JSON.stringify([...walkDone]));
+    walk();
+  });
+}
+
+function post() {
+  app.innerHTML = `<form class="post" id="pf"><h1>Post art you found</h1><p class="lede">Takes under a minute. A student moderator checks every post before it goes live.</p>
+    <label for="ph">Photo</label><input id="ph" type="file" accept="image/*" capture="environment" required>
+    <label for="ti">What is it called?</label><input id="ti" required maxlength="80" placeholder="e.g. Painted bench by the pond">
+    <label for="ty">Type</label><select id="ty"><option>Mural</option><option>Sculpture</option><option>Student work</option><option>Other</option></select>
+    <label for="ar">Artist (if you know)</label><input id="ar" maxlength="80" placeholder="Leave blank if unknown">
+    <label for="wy">Why does it matter to you?</label><textarea id="wy" maxlength="500"></textarea>
+    <label style="font-weight:400"><input type="checkbox" style="width:auto"> Use my location to add it to the map</label>
+    <p class="muted" style="font-size:14px">No faces of bystanders, please. Artists can ask for photos to be removed.</p>
+    <button class="btn">Send for review</button></form>`;
+  document.getElementById("pf").onsubmit = e => {
+    e.preventDefault();
+    app.innerHTML = `<div class="walk"><h1>Thanks!</h1><p class="lede">Your post is waiting for a student moderator. Demo only: nothing was uploaded.</p><a class="btn" href="#/">Back to the map</a></div>`;
+  };
+}
+
+function route() {
+  const [, page, id] = location.hash.split("/");
+  ({piece: () => piece(id), walk, post}[page] || home)();
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
